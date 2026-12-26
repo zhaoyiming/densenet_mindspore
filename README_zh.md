@@ -18,3 +18,5 @@
 ```bash
 python train.py --data_url "$DATA_URL" --train_url "$TRAIN_URL"
 ```
+
+在 Linux x86-64 和 Python 3.11 环境下运行 `python -m pip install mindspore==2.7.0`，再执行 `python smoke.py`。40 层模型应为一张模拟图片输出 10 个有限值，无需 MoXing、数据集或权重。

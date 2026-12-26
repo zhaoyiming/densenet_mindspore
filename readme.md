@@ -18,3 +18,5 @@ Two DenseNet architectures for CIFAR-10 in MindSpore. Both use growth rate **k =
 ```bash
 python train.py --data_url "$DATA_URL" --train_url "$TRAIN_URL"
 ```
+
+For a CPU check on Linux x86-64 with Python 3.11, run `python -m pip install mindspore==2.7.0` and `python smoke.py`. The 40-layer model should produce ten finite logits for one synthetic image. This check needs no MoXing service, data or checkpoint.
