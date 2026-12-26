@@ -1,12 +1,20 @@
-model.py : DenseNet网络模型文件(k=12, Depth=40)
+# DenseNet · MindSpore
 
-model_bc.py : DenseNet-BC网络模型文件(k=12, Depth=100)
+**English** · [简体中文](README_zh.md)
 
-parameter.py : 包含要使用到的超参数和参数
+Two DenseNet architectures for CIFAR-10 in MindSpore. Both use growth rate **k = 12**.
 
-dataset.py : 加载Cifar10数据，需要确定数据集位置
+| Model | Depth | Source |
+| --- | --- | --- |
+| DenseNet | 40 | [model.py](model.py) |
+| DenseNet-BC | 100 | [model_bc.py](model_bc.py) |
 
-train.py : 训练文件
+## Training and evaluation
 
-eval.py :  推理文件，需要确定模型位置
+1. Check [dataset.py](dataset.py) for the binary CIFAR-10 directory layout and [paramter.py](paramter.py) for hyperparameters.
+2. [train.py](train.py) imports the 40-layer model and uses MoXing to copy data and outputs. In a matching environment, supply both storage locations.
+3. [eval.py](eval.py) looks for `cifar10/best_model.ckpt`. Match the architecture and checkpoint before evaluation.
 
+```bash
+python train.py --data_url "$DATA_URL" --train_url "$TRAIN_URL"
+```
